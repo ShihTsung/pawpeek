@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawPeek — 教學影片 / Tutorial</title>
+<style>
+body{max-width:720px;margin:40px auto;padding:0 20px;font-family:-apple-system,"PingFang TC","Hiragino Sans",sans-serif;line-height:1.7;color:#222}
+h1{font-size:28px}h2{font-size:20px;margin-top:36px;border-bottom:1px solid #eee;padding-bottom:6px}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.langs{font-size:14px;color:#888}.langs a{margin-right:12px}
+.lang{display:none}.lang.on{display:block}
+footer{margin-top:48px;font-size:13px;color:#888}
+a{color:#0a7}
+</style>
+</head>
+<body>
+<h1>🐾 PawPeek</h1>
+<p class="langs"><a href="#zh">中文</a><a href="#en">English</a><a href="#ja">日本語</a></p>
+
+<div class="lang" id="zh" lang="zh-Hant">
+<h2>教學影片</h2>
+<div class="video"><iframe data-id="ZzBnbZPYqCs" title="PawPeek 教學影片" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<ol>
+<li>舊 iPad(或舊 iPhone)打開 PawPeek,選「當攝影機」</li>
+<li>到「設定」→「顯示配對 QR Code」</li>
+<li>用你的 iPhone 打開 PawPeek,選「看攝影機」,掃那個 QR Code——配對完成,馬上看到畫面</li>
+<li>想再加一台?一樣掃 QR Code。手機橫著拿,兩台一起看</li>
+</ol>
+<p>影像不存到雲端。還有問題請看 <a href="index.html">支援頁</a>。</p>
+</div>
+
+<div class="lang" id="en" lang="en">
+<h2>Tutorial video</h2>
+<div class="video"><iframe data-id="NpAWAbSzbqw" title="PawPeek tutorial video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<ol>
+<li>Open PawPeek on an old iPad (or old iPhone) and tap “Be the Camera”</li>
+<li>Settings → Show Pairing QR Code</li>
+<li>Open PawPeek on your iPhone, tap “Watch Cameras”, and scan the QR code — paired, the live view is right there</li>
+<li>Adding another camera? Same QR scan. Turn your phone sideways to watch both</li>
+</ol>
+<p>Your videos are never stored in the cloud. More help: <a href="index.html">Support</a>.</p>
+</div>
+
+<div class="lang" id="ja" lang="ja">
+<h2>チュートリアル動画</h2>
+<div class="video"><iframe data-id="anzgRQuvLy0" title="PawPeek チュートリアル動画" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<ol>
+<li>古い iPad(または古い iPhone)で PawPeek を開き、「カメラにする」をタップ</li>
+<li>「設定」→ ペアリング用 QR コードを表示</li>
+<li>手元の iPhone で PawPeek を開き、「カメラを見る」をタップして QR コードを読み取る——ペアリング完了、すぐに映像が見られます</li>
+<li>もう1台追加するときも同じく QR を読み取るだけ。iPhone を横にすると2台同時に見られます</li>
+</ol>
+<p>映像はクラウドに保存されません。そのほかは <a href="index.html">サポート</a> へ。</p>
+</div>
+
+<footer>PawPeek — your home, your footage.</footer>
+<script>
+// 依網址 #zh / #en / #ja,沒有就看瀏覽器語言。只載入看得到的那支影片(youtube-nocookie)。
+function show(){
+  var h=location.hash.slice(1);
+  if(['zh','en','ja'].indexOf(h)<0){
+    var l=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase();
+    h=l.indexOf('zh')===0?'zh':l.indexOf('ja')===0?'ja':'en';
+  }
+  ['zh','en','ja'].forEach(function(k){
+    var d=document.getElementById(k),f=d.querySelector('iframe');
+    d.classList.toggle('on',k===h);
+    if(k===h&&!f.src) f.src='https://www.youtube-nocookie.com/embed/'+f.dataset.id+'?rel=0&playsinline=1';
+  });
+  document.documentElement.lang=h==='zh'?'zh-Hant':h;
+}
+window.addEventListener('hashchange',show);show();
+</script>
+<noscript><p><a href="https://youtu.be/ZzBnbZPYqCs">中文</a> · <a href="https://youtu.be/NpAWAbSzbqw">English</a> · <a href="https://youtu.be/anzgRQuvLy0">日本語</a></p></noscript>
+</body>
+</html>
